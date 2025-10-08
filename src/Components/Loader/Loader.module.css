@@ -1,0 +1,10 @@
+.loaderWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+    gap: 10px;
+    color: #4fa94d;
+    font-weight: bold;
+}
