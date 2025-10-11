@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import SearchBar from "./Components/SearchBar/SearchBar";
 import ImageGallery from "./Components/ImageGallery/ImageGallery";
-import ImageModal from "./components/ImageModal/ImageModal";
-import Loader from "./components/Loader/Loader";
-import ErrorMessage from "./components/ErrorMessage/ErrorMessage";
-import LoadMoreBtn from "./components/LoadMoreBtn/LoadMoreBtn";
+import ImageModal from "./Components/ImageCard/ImageCard";
+import Loader from "./Components/Loader/Loader";
+import ErrorMessage from "./Components/ErrorMessage/ErrorMessage";
+import LoadMoreBtn from "./Components/LoadMoreBtn/LoadMoreBtn";
 import styles from "./App.module.css";
 import toast, { Toaster } from "react-hot-toast";
 
