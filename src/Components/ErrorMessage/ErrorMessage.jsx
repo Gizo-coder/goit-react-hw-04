@@ -1,7 +1,7 @@
-import React from "react";
+
 import styles from "./ErrorMessage.module.css";
 
-export default function ErrorMessage({ message = "Bir hata oluştu!" }) {
+export default function ErrorMessage({ message = "An Error is Occured!" }) {
   return (
     <div className={styles.error}>
       <p>⚠️ {message}</p>

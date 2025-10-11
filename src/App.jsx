@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
-import SearchBar from "./components/SearchBar/SearchBar";
+import SearchBar from "./Components/SearchBar/SearchBar";
 import ImageGallery from "./components/ImageGallery/ImageGallery";
 import ImageModal from "./components/ImageModal/ImageModal";
 import Loader from "./components/Loader/Loader";
@@ -10,8 +10,7 @@ import styles from "./App.module.css";
 import toast, { Toaster } from "react-hot-toast";
 
 const ACCESS_KEY = import.meta.env.VITE_UNSPLASH_ACCESS_KEY;
-const BASE_URL = "https://api.unsplash.com/search/photos";
-
+const BASE_URL = "https://api.unsplash.com";
 
 export default function App() {
   const [query, setQuery] = useState("");
@@ -22,10 +21,10 @@ export default function App() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [totalPages, setTotalPages] = useState(0);
 
-  // 🔍 Yeni arama yapıldığında sayfa ve resimler sıfırlanır
+  // 🔍 Arama butonuna basıldığında
   const handleSearch = (searchTerm) => {
     if (!searchTerm.trim()) {
-      toast.error("Lütfen bir arama terimi girin!");
+      toast.error("Please enter a search item!");
       return;
     }
     setQuery(searchTerm);
@@ -33,7 +32,7 @@ export default function App() {
     setPage(1);
   };
 
-  // 🧭 API’den veri çekme
+  // 🧭 API'den veri çekme
   useEffect(() => {
     if (!query) return;
 
@@ -41,12 +40,15 @@ export default function App() {
       try {
         setLoading(true);
         setError(null);
-        const response = await axios.get(BASE_URL, {
+
+        const response = await axios.get(`${BASE_URL}/search/photos`, {
           params: {
             query,
             page,
             per_page: 12,
-            client_id: ACCESS_KEY,
+          },
+          headers: {
+            Authorization: `Client-ID ${ACCESS_KEY}`,
           },
         });
 
@@ -54,6 +56,7 @@ export default function App() {
         setImages((prev) => [...prev, ...newImages]);
         setTotalPages(response.data.total_pages);
       } catch (err) {
+        console.error(err);
         setError("Görseller alınırken bir hata oluştu!");
       } finally {
         setLoading(false);
@@ -63,15 +66,9 @@ export default function App() {
     fetchImages();
   }, [query, page]);
 
-  // 📸 Modal’ı açma
-  const openModal = (image) => {
-    setSelectedImage(image);
-  };
-
-  // ❌ Modal’ı kapatma
-  const closeModal = () => {
-    setSelectedImage(null);
-  };
+  // 📸 Modal aç/kapat
+  const openModal = (image) => setSelectedImage(image);
+  const closeModal = () => setSelectedImage(null);
 
   // 🔁 Daha fazla yükle
   const handleLoadMore = () => {

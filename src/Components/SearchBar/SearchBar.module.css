@@ -1,37 +1,29 @@
-.header {
-    top: 0;
-    left: 0;
-    width: 100%;
+ .header {      
+    width: 1180px;
+    border-radius: 15px;
     background-color: #3f51b5;
-    padding: 16px 0;
-    text-align: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    padding: 15px;
+    margin-left: 0px;
+    align-items: center;
+    text-align: center;       
 }
-
-.form {
+.form {    
     display: inline-flex;
-    gap: 8px;
+    gap: 8px;  
 }
-
 .input {
-    width: 320px;
+    width: 1000px;
     padding: 8px 12px;
     border: none;
     border-radius: 6px;
     font-size: 16px;
     outline: none;
+    margin-left: 5px;    
 }
-
 .button {
-    background-color: #fff;
-    border: none;
+    background-color: #1ee32f;
     border-radius: 6px;
-    padding: 8px 20px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.2s ease;
-}
+    font-size: 16px; 
 
-.button:hover {
-    background-color: #e0e0e0;
 }

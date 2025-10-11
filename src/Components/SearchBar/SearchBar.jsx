@@ -1,4 +1,5 @@
 import { useState } from "react";
+import styles from "./SearchBar.module.css";
 
 export default function SearchBar({ onSubmit }) {
   const [query, setQuery] = useState("");
@@ -15,15 +16,20 @@ export default function SearchBar({ onSubmit }) {
   };
 
   return (
-    <header>
-      <form onSubmit={handleSubmit}>
+    <header className={styles.header}>
+      <form className={styles.form} onSubmit={handleSubmit}>
         <input
+          className={styles.input}
           type="text"
+          autoComplete="off"
+          autoFocus
+          placeholder="Search images and photos"
           value={query}
           onChange={handleChange}
-          placeholder="Görsel ara..."
         />
-        <button type="submit">Ara</button>
+        <button className={styles.button} type="submit">
+          Search
+        </button>
       </form>
     </header>
   );
