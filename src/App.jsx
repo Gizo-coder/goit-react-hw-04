@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import SearchBar from "./Components/SearchBar/SearchBar";
-import ImageGallery from "./components/ImageGallery/ImageGallery";
+import ImageGallery from "./Components/ImageGallery/ImageGallery";
 import ImageModal from "./components/ImageModal/ImageModal";
 import Loader from "./components/Loader/Loader";
 import ErrorMessage from "./components/ErrorMessage/ErrorMessage";
