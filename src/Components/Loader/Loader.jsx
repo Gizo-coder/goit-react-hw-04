@@ -12,7 +12,7 @@ export default function Loader() {
         ariaLabel="loading"
         visible={true}
       />
-      <p>Yükleniyor...</p>
+      <p>Uploading...</p>
     </div>
   );
 }

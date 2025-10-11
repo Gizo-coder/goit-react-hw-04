@@ -4,7 +4,7 @@ export default function LoadMoreBtn({ onClick }) {
   return (
     <div className={styles.wrapper}>
       <button className={styles.button} onClick={onClick}>
-        Daha Fazla Yükle
+        More 
       </button>
     </div>
   );

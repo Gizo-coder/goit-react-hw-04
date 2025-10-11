@@ -6,7 +6,7 @@ export default function ImageCard({ image, onClick }) {
     <li className={styles.card} onClick={() => onClick(image)}>
       <img
         src={image.urls.small}
-        alt={image.alt_description || "Unsplash Görseli"}
+        alt={image.alt_description || "Unsplash Image"}
         className={styles.image}
         loading="lazy"
       />

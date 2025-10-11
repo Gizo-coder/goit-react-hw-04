@@ -16,15 +16,15 @@ export default function ImageModal({ isOpen, onClose, image }) {
     >
       <img
         src={image.urls.regular}
-        alt={image.alt_description || "Büyük Görsel"}
+        alt={image.alt_description || "Huge Image"}
         className={styles.image}
       />
       <div className={styles.info}>
-        <p><strong>Yazar:</strong> {image.user.name}</p>
-        <p><strong>Beğeni:</strong> ❤️ {image.likes}</p>
-        {image.description && <p><strong>Açıklama:</strong> {image.description}</p>}
+        <p><strong>Author:</strong> {image.user.name}</p>
+        <p><strong>Like:</strong> ❤️ {image.likes}</p>
+        {image.description && <p><strong>Explanation:</strong> {image.description}</p>}
       </div>
-      <button onClick={onClose} className={styles.closeBtn}>Kapat ✖</button>
+      <button onClick={onClose} className={styles.closeBtn}>Close ✖</button>
     </ReactModal>
   );
 }

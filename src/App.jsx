@@ -57,7 +57,7 @@ export default function App() {
         setTotalPages(response.data.total_pages);
       } catch (err) {
         console.error(err);
-        setError("Görseller alınırken bir hata oluştu!");
+        setError("An error by occuring images!");
       } finally {
         setLoading(false);
       }
@@ -75,7 +75,7 @@ export default function App() {
     if (page < totalPages) {
       setPage((prev) => prev + 1);
     } else {
-      toast("Tüm sonuçlar yüklendi!");
+      toast("All results are uploaded!");
     }
   };
 
